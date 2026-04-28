@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>La Taverna Mirano – Ristorante Pizzeria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --wine:#6b1a22;--wine-dark:#3d0c10;--wine-light:#8b2a35;
+      --gold:#c9a84c;--gold-light:#e8cc80;--gold-pale:#f5eed8;
+      --cream:#faf7f2;--text:#2a1a1c;--muted:#8a6a6d;
+      --border:#e8d8d0;--red:#c0392b;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+    /* NAV */
+    .nav{position:sticky;top:0;z-index:1000;background:var(--wine-dark);display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:68px;box-shadow:0 2px 16px rgba(0,0,0,.4);}
+    .nav-logo{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:12px;}
+    .nav-logo-icon{font-size:28px;}
+    .nav-logo-text{font-family:'Playfair Display',serif;font-size:22px;letter-spacing:1px;color:var(--gold-light);line-height:1.1;}
+    .nav-logo-sub{font-family:'Lato',sans-serif;font-size:10px;color:rgba(255,255,255,.5);letter-spacing:3px;text-transform:uppercase;}
+    .nav-links{display:flex;align-items:center;gap:8px;}
+    .nav-btn{background:none;border:none;cursor:pointer;font-family:'Lato',sans-serif;font-weight:700;font-size:14px;padding:8px 16px;border-radius:8px;transition:all .2s;}
+    .nav-btn-ghost{color:rgba(255,255,255,.8);}
+    .nav-btn-ghost:hover{background:rgba(255,255,255,.1);color:var(--gold-light);}
+    .nav-btn-primary{background:var(--gold);color:var(--wine-dark);border-radius:24px;padding:8px 22px;font-weight:900;}
+    .nav-btn-primary:hover{background:var(--gold-light);}
+    .nav-btn-admin{background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);border-radius:8px;padding:8px 14px;font-size:13px;display:flex;align-items:center;gap:6px;}
+    .nav-btn-admin:hover{background:rgba(255,255,255,.18);color:white;}
+    .cart-btn{position:relative;}
+    .cart-count{position:absolute;top:2px;right:2px;background:var(--red);color:white;font-size:10px;font-weight:900;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;}
+
+    /* HERO */
+    .hero{background:linear-gradient(150deg,var(--wine-dark) 0%,var(--wine) 55%,#7a2830 100%);min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px;position:relative;overflow:hidden;}
+    .hero-bg-text{position:absolute;font-family:'Playfair Display',serif;font-size:220px;font-weight:900;opacity:.04;right:-20px;top:50%;transform:translateY(-50%);color:white;pointer-events:none;letter-spacing:-8px;white-space:nowrap;}
+    .hero-ornament{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+    .hero-ornament-bottom{position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+    .hero-title{font-family:'Playfair Display',serif;font-size:clamp(52px,12vw,96px);line-height:.95;color:white;letter-spacing:2px;}
+    .hero-title em{color:var(--gold-light);font-style:normal;}
+    .hero-divider{width:60px;height:3px;background:var(--gold);margin:20px auto;border-radius:2px;}
+    .hero-sub{color:rgba(255,255,255,.72);font-size:15px;margin:0 0 8px;font-weight:400;letter-spacing:0.5px;}
+    .hero-tagline{color:rgba(255,255,255,.55);font-size:13px;font-style:italic;margin-bottom:32px;}
+    .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+    .btn{padding:14px 30px;border-radius:32px;border:none;cursor:pointer;font-family:'Lato',sans-serif;font-weight:900;font-size:15px;transition:all .22s;letter-spacing:.5px;}
+    .btn-primary{background:var(--gold);color:var(--wine-dark);}
+    .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 6px 22px rgba(201,168,76,.45);}
+    .btn-outline{background:transparent;color:white;border:2px solid rgba(255,255,255,.45);}
+    .btn-outline:hover{border-color:var(--gold-light);color:var(--gold-light);}
+    .hero-info{margin-top:44px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;}
+    .hero-info-item{color:rgba(255,255,255,.68);font-size:13px;display:flex;align-items:center;gap:6px;}
+
+    /* IMPASTI BADGE */
+    .dough-strip{background:var(--wine-dark);border-top:1px solid rgba(201,168,76,.2);border-bottom:1px solid rgba(201,168,76,.2);padding:22px 20px;}
+    .dough-strip-inner{max-width:900px;margin:0 auto;display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+    .dough-badge{text-align:center;padding:10px 20px;border:1px solid rgba(201,168,76,.3);border-radius:10px;min-width:140px;}
+    .dough-badge-title{font-family:'Playfair Display',serif;font-size:14px;color:var(--gold-light);margin-bottom:3px;font-weight:700;}
+    .dough-badge-desc{font-size:11px;color:rgba(255,255,255,.45);line-height:1.4;}
+
+    /* MENU */
+    .section{padding:64px 20px;max-width:1200px;margin:0 auto;}
+    .section-heading{text-align:center;margin-bottom:48px;}
+    .section-eyebrow{font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+    .section-title{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;margin-bottom:10px;color:var(--wine-dark);}
+    .section-sub{color:var(--muted);font-size:15px;font-style:italic;}
+    .section-rule{width:50px;height:3px;background:var(--gold);margin:14px auto 0;border-radius:2px;}
+    .category-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
+    .tab-btn{padding:10px 22px;border-radius:28px;border:2px solid var(--border);background:white;cursor:pointer;font-family:'Lato',sans-serif;font-weight:700;font-size:14px;transition:all .2s;color:var(--text);}
+    .tab-btn.active{background:var(--wine);color:white;border-color:var(--wine);}
+    .tab-btn:hover:not(.active){border-color:var(--wine-light);color:var(--wine);}
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+    .cat-section-wrap{grid-column:1/-1;margin-bottom:8px;}
+    .cat-section-header{font-family:'Playfair Display',serif;font-size:24px;color:var(--wine-dark);padding:14px 0 16px;border-bottom:2px solid var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:10px;font-weight:700;}
+    .product-grid-inner{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+    .product-card{background:white;border-radius:14px;border:2px solid var(--border);padding:22px;display:flex;flex-direction:column;transition:all .2s;position:relative;cursor:pointer;}
+    .product-card:hover{border-color:var(--wine-light);box-shadow:0 8px 28px rgba(107,26,34,.12);transform:translateY(-3px);}
+    .product-card.featured{border-color:var(--gold);background:#fffdf5;}
+    .featured-badge{position:absolute;top:-12px;left:16px;background:var(--gold);color:var(--wine-dark);font-size:11px;font-weight:900;padding:4px 12px;border-radius:12px;letter-spacing:.5px;}
+    .product-emoji{font-size:32px;margin-bottom:10px;}
+    .product-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:6px;color:var(--wine-dark);}
+    .product-desc{font-size:13px;color:var(--muted);flex:1;line-height:1.55;}
+    .product-footer{display:flex;align-items:center;justify-content:space-between;margin-top:16px;}
+    .product-price{font-size:22px;font-weight:900;color:var(--wine);}
+    .card-add-btn{width:38px;height:38px;border-radius:50%;background:var(--wine);color:white;border:none;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-weight:700;flex-shrink:0;}
+    .card-add-btn:hover{background:var(--wine-light);transform:scale(1.1);}
+    .card-qty-stepper{display:flex;align-items:center;gap:6px;background:var(--wine);border-radius:20px;padding:4px 10px;}
+    .card-qty-stepper button{background:none;border:none;color:white;font-size:18px;font-weight:900;cursor:pointer;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+    .card-qty-stepper span{color:white;font-weight:900;font-size:15px;min-width:20px;text-align:center;}
+
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s;}
+    .modal-overlay.open{opacity:1;pointer-events:all;}
+    .modal{background:white;border-radius:20px;padding:32px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;transform:translateY(20px);transition:transform .25s;box-shadow:0 20px 64px rgba(0,0,0,.28);position:relative;}
+    .modal-overlay.open .modal{transform:translateY(0);}
+    .modal-close{position:absolute;top:16px;right:20px;background:none;border:none;font-size:24px;cursor:pointer;color:#bbb;}
+    .modal-name{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:6px;color:var(--wine-dark);}
+    .modal-price{font-size:22px;font-weight:900;color:var(--wine);margin-bottom:12px;}
+    .modal-desc{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;font-style:italic;}
+    .modal-label{font-size:11px;font-weight:900;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;}
+    .modal-stepper{display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+    .modal-stepper button{width:40px;height:40px;border-radius:50%;border:2px solid var(--border);background:white;font-size:20px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+    .modal-stepper button:hover{border-color:var(--wine);color:var(--wine);}
+    .modal-stepper span{font-size:20px;font-weight:900;min-width:30px;text-align:center;}
+    .modal-notes{width:100%;padding:12px 14px;border:2px solid var(--border);border-radius:12px;font-family:'Lato',sans-serif;font-size:14px;resize:vertical;min-height:80px;outline:none;transition:border .2s;}
+    .modal-notes:focus{border-color:var(--wine);}
+    .modal-notes::placeholder{color:#ccc;}
+    .modal-add-btn{width:100%;margin-top:20px;padding:16px;background:var(--wine);color:white;border:none;border-radius:14px;font-family:'Lato',sans-serif;font-weight:900;font-size:16px;cursor:pointer;transition:background .2s;}
+    .modal-add-btn:hover{background:var(--wine-light);}
+
+    /* CART DRAWER */
+    .cart-overlay-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1998;opacity:0;pointer-events:none;transition:opacity .3s;}
+    .cart-overlay-bg.open{opacity:1;pointer-events:all;}
+    .cart-drawer{position:fixed;top:0;right:-420px;width:400px;max-width:100vw;height:100vh;background:white;z-index:1999;display:flex;flex-direction:column;box-shadow:-4px 0 32px rgba(0,0,0,.22);transition:right .35s cubic-bezier(.4,0,.2,1);}
+    .cart-drawer.open{right:0;}
+    .cart-header{padding:20px 24px;border-bottom:2px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--wine-dark);flex-shrink:0;}
+    .cart-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold-light);}
+    .close-btn{background:none;border:none;color:white;font-size:22px;cursor:pointer;}
+    .cart-body{flex:1;overflow-y:auto;}
+    .cart-suggestions{background:#fdf8ef;border-bottom:2px solid #e8d5a0;padding:14px 20px;}
+    .cart-suggestions-title{font-size:12px;font-weight:900;color:#8a6a20;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+    .suggestions-list{display:flex;flex-direction:column;gap:8px;}
+    .suggestion-row{display:flex;align-items:center;gap:10px;}
+    .suggestion-name{font-weight:700;font-size:14px;flex:1;}
+    .suggestion-price{font-weight:700;font-size:14px;color:var(--wine);margin-right:6px;}
+    .suggestion-add{background:var(--gold);color:var(--wine-dark);border:none;font-family:'Lato',sans-serif;font-weight:900;font-size:13px;padding:6px 14px;border-radius:14px;cursor:pointer;white-space:nowrap;}
+    .cart-items{padding:12px 20px;}
+    .cart-item{display:flex;align-items:flex-start;gap:10px;padding:14px 0;border-bottom:1px solid var(--border);}
+    .cart-item-info{flex:1;}
+    .cart-item-name{font-weight:700;font-size:15px;margin-bottom:3px;color:var(--wine-dark);}
+    .cart-item-note{font-size:12px;color:var(--muted);font-style:italic;}
+    .cart-item-qty{display:flex;align-items:center;gap:6px;margin-top:8px;}
+    .qty-btn{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);background:white;cursor:pointer;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+    .qty-btn:hover{border-color:var(--wine);color:var(--wine);}
+    .cart-item-price{font-weight:900;color:var(--wine);min-width:60px;text-align:right;padding-top:2px;}
+    .cart-empty{text-align:center;padding:60px 20px;}
+    .cart-empty-icon{font-size:64px;margin-bottom:16px;}
+    .cart-delivery{padding:16px 20px;border-top:2px solid var(--border);background:#faf7f2;}
+    .delivery-toggle{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;border:2px solid var(--border);}
+    .delivery-btn{padding:10px;border:none;cursor:pointer;font-family:'Lato',sans-serif;font-weight:700;font-size:14px;background:white;color:var(--muted);transition:all .2s;}
+    .delivery-btn.active{background:var(--wine);color:white;}
+    .cart-notes{padding:0 20px 12px;}
+    .cart-notes textarea{width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:10px;font-family:'Lato',sans-serif;font-size:13px;resize:none;height:60px;outline:none;margin-top:12px;}
+    .cart-footer{padding:16px 20px;border-top:2px solid var(--border);flex-shrink:0;}
+    .cart-row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:4px;}
+    .cart-free-msg{font-size:12px;color:var(--wine);margin-bottom:8px;}
+    .cart-total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin-bottom:14px;}
+    .checkout-btn{width:100%;padding:16px;background:var(--wine);color:white;border:none;border-radius:12px;font-family:'Lato',sans-serif;font-weight:900;font-size:16px;cursor:pointer;transition:background .2s;}
+    .checkout-btn:hover{background:var(--wine-light);}
+
+    /* CHECKOUT */
+    #checkoutPage{display:none;min-height:100vh;background:var(--cream);}
+    .checkout-wrap{max-width:680px;margin:0 auto;padding:40px 20px 80px;}
+    .checkout-head{margin-bottom:32px;}
+    .checkout-head h1{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;margin-bottom:6px;color:var(--wine-dark);}
+    .checkout-head p{color:var(--muted);font-size:16px;font-style:italic;}
+    .checkout-section{background:white;border-radius:16px;border:2px solid var(--border);padding:24px;margin-bottom:20px;}
+    .checkout-section-title{font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+    .form-group{margin-bottom:16px;}
+    .form-group:last-child{margin-bottom:0;}
+    .form-group label{display:block;font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+    .form-group input,.form-group select{width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:10px;font-family:'Lato',sans-serif;font-size:15px;outline:none;transition:border .2s;background:white;}
+    .form-group input:focus,.form-group select:focus{border-color:var(--wine);}
+    .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .mode-card{padding:18px;border:2px solid var(--border);border-radius:12px;cursor:pointer;text-align:center;transition:all .2s;background:white;}
+    .mode-card.active{border-color:var(--wine);background:#fff5f5;}
+    .mode-card-icon{font-size:28px;margin-bottom:6px;}
+    .mode-card-label{font-weight:900;font-size:15px;}
+    .time-pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .order-summary-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:15px;}
+    .order-summary-item:last-child{border-bottom:none;}
+    .order-summary-total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin-top:12px;padding-top:12px;border-top:2px solid var(--border);}
+    .order-summary-total span:last-child{color:var(--wine);}
+    .confirm-btn{width:100%;padding:18px;background:var(--wine);color:white;border:none;border-radius:14px;font-family:'Lato',sans-serif;font-weight:900;font-size:17px;cursor:pointer;margin-top:24px;box-shadow:0 4px 18px rgba(107,26,34,.3);transition:background .2s;}
+    .confirm-btn:hover{background:var(--wine-light);}
+    .confirm-btn:disabled{background:#bbb;cursor:not-allowed;box-shadow:none;}
+    .back-btn{background:none;border:none;cursor:pointer;font-family:'Lato',sans-serif;font-weight:700;font-size:15px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-bottom:24px;padding:0;}
+    .slot-unavailable{background:#fff3f3;border:2px solid #ffcdd2;border-radius:10px;padding:12px 16px;color:#c62828;font-weight:700;font-size:14px;margin-top:8px;display:none;}
+
+    /* FOOTER */
+    .footer{background:var(--wine-dark);padding:64px 20px 40px;color:white;text-align:center;border-top:3px solid var(--gold);}
+    .footer-logo{font-family:'Playfair Display',serif;font-size:32px;color:var(--gold-light);margin-bottom:6px;}
+    .footer-tagline{font-size:13px;color:rgba(255,255,255,.4);font-style:italic;margin-bottom:30px;letter-spacing:1px;}
+    .footer-rule{width:40px;height:2px;background:var(--gold);margin:0 auto 28px;}
+    .footer p{opacity:.75;margin-bottom:6px;font-size:14px;}
+    .footer p a{color:var(--gold-light);text-decoration:none;}
+    .footer-hours{margin-top:22px;}
+    .footer-hours-title{font-weight:900;color:var(--gold-light);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+    .footer-copy{margin-top:36px;font-size:12px;color:rgba(255,255,255,.3);}
+
+    /* ADMIN */
+    #adminPage{display:none;min-height:100vh;background:#120608;}
+    .admin-nav{background:#1e0d0f;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #3a1a1e;}
+    .admin-nav-title{font-family:'Playfair Display',serif;font-size:20px;letter-spacing:1px;color:var(--gold-light);}
+    .admin-logout{background:none;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.7);padding:6px 14px;border-radius:8px;cursor:pointer;font-family:'Lato',sans-serif;font-size:13px;font-weight:700;}
+    .admin-wrap{max-width:1100px;margin:0 auto;padding:32px 20px 80px;}
+    .admin-section{background:#1e0d0f;border-radius:16px;border:1px solid #3a1a1e;padding:28px;margin-bottom:24px;}
+    .admin-section-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold-light);margin-bottom:6px;}
+    .admin-section-sub{font-size:13px;color:rgba(255,255,255,.45);margin-bottom:20px;}
+    .admin-save-btn{background:var(--gold);color:var(--wine-dark);border:none;padding:12px 28px;border-radius:10px;font-family:'Lato',sans-serif;font-weight:900;font-size:15px;cursor:pointer;margin-top:16px;}
+    .admin-save-btn:hover{background:var(--gold-light);}
+    .admin-saved-msg{display:inline-block;margin-left:12px;color:#81c784;font-weight:700;font-size:14px;opacity:0;transition:opacity .3s;}
+    .cap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+    .cap-card{background:#120608;border:1px solid #3a1a1e;border-radius:10px;padding:16px;}
+    .cap-card-time{font-size:13px;font-weight:900;color:var(--gold-light);margin-bottom:12px;text-align:center;}
+    .cap-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .cap-field label{font-size:10px;color:rgba(255,255,255,.45);display:block;margin-bottom:4px;text-align:center;}
+    .cap-field input{width:100%;background:#1e0d0f;border:1px solid #4a2a2e;border-radius:8px;padding:8px;color:white;font-family:'Lato',sans-serif;font-size:18px;font-weight:900;text-align:center;outline:none;}
+    .cap-field input:focus{border-color:var(--gold);}
+    .band-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+    .band-card{background:#120608;border:1px solid #3a1a1e;border-radius:10px;padding:16px;}
+    .band-time{font-size:13px;font-weight:900;color:var(--gold-light);margin-bottom:10px;}
+    .band-input{width:100%;background:#1e0d0f;border:1px solid #4a2a2e;border-radius:8px;padding:7px 10px;color:white;font-family:'Lato',sans-serif;font-size:16px;font-weight:700;text-align:center;outline:none;}
+    .band-input:focus{border-color:var(--gold);}
+    .order-card{background:#120608;border:1px solid #3a1a1e;border-radius:10px;padding:16px;display:flex;align-items:flex-start;gap:16px;margin-bottom:10px;}
+    .order-slot-badge{background:var(--gold);color:var(--wine-dark);font-weight:900;font-size:14px;padding:6px 12px;border-radius:8px;white-space:nowrap;}
+    .order-info{flex:1;}
+    .order-name{font-weight:900;font-size:15px;color:white;margin-bottom:3px;}
+    .order-detail{font-size:13px;color:rgba(255,255,255,.5);}
+    .order-items-txt{font-size:13px;color:rgba(255,255,255,.65);margin-top:6px;}
+    .order-mode-badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;display:inline-block;margin-top:4px;}
+    .order-mode-ritiro{background:rgba(107,26,34,.35);color:#e8a0a5;}
+    .order-mode-consegna{background:rgba(201,168,76,.2);color:#e8d080;}
+    .orders-empty{color:rgba(255,255,255,.35);text-align:center;padding:40px 0;font-size:15px;}
+    .print-btn{background:#1565c0;color:white;border:none;padding:6px 14px;border-radius:8px;font-family:'Lato',sans-serif;font-weight:700;font-size:13px;cursor:pointer;margin-top:8px;display:flex;align-items:center;gap:6px;}
+    .print-btn:hover{background:#1976d2;}
+    .autoprint-toggle{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 16px;background:#120608;border-radius:10px;border:1px solid #3a1a1e;}
+    .autoprint-toggle label{display:flex;align-items:center;gap:10px;cursor:pointer;color:rgba(255,255,255,.8);font-size:14px;font-weight:700;}
+    .toggle-sw{position:relative;width:46px;height:26px;flex-shrink:0;}
+    .toggle-sw input{opacity:0;width:0;height:0;}
+    .toggle-sw .slider{position:absolute;inset:0;background:#3a1a1e;border-radius:13px;transition:.3s;}
+    .toggle-sw .slider:before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:white;border-radius:50%;transition:.3s;}
+    .toggle-sw input:checked+.slider{background:#4caf50;}
+    .toggle-sw input:checked+.slider:before{transform:translateX(20px);}
+    .autoprint-status{font-size:12px;color:rgba(255,255,255,.35);margin-left:auto;}
+    .new-order-flash{animation:flashNew .6s ease 3;}
+    @keyframes flashNew{0%,100%{background:#120608}50%{background:#2a0e12;}}
+    .slot-bar-wrap{margin-bottom:20px;}
+    .slot-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+    .slot-bar-label{font-size:12px;color:rgba(255,255,255,.6);min-width:50px;}
+    .slot-bar-bg{flex:1;background:#1e0d0f;border-radius:20px;height:12px;overflow:hidden;}
+    .slot-bar-fill{height:100%;border-radius:20px;transition:width .4s;}
+    .slot-bar-count{font-size:12px;color:rgba(255,255,255,.6);min-width:70px;text-align:right;}
+    .admin-login{position:fixed;inset:0;background:#120608;display:flex;align-items:center;justify-content:center;z-index:9000;}
+    .admin-login-box{background:#1e0d0f;border:1px solid #3a1a1e;border-radius:20px;padding:40px;max-width:360px;width:100%;text-align:center;}
+    .admin-login-title{font-family:'Playfair Display',serif;font-size:26px;color:var(--gold-light);margin-bottom:6px;letter-spacing:1px;}
+    .admin-login-sub{font-size:14px;color:rgba(255,255,255,.45);margin-bottom:24px;font-style:italic;}
+    .admin-login input{width:100%;background:#120608;border:2px solid #3a1a1e;border-radius:10px;padding:12px 16px;color:white;font-family:'Lato',sans-serif;font-size:16px;outline:none;margin-bottom:12px;}
+    .admin-login input:focus{border-color:var(--gold);}
+    .admin-login-btn{width:100%;background:var(--gold);color:var(--wine-dark);border:none;border-radius:10px;padding:14px;font-family:'Lato',sans-serif;font-weight:900;font-size:16px;cursor:pointer;}
+    .admin-login-err{color:#ef9090;font-size:13px;margin-top:8px;display:none;}
+
+    @media(max-width:600px){
+      .hero-title{font-size:52px;}
+      .cart-drawer{width:100vw;}
+      .time-pay-grid,.mode-grid{grid-template-columns:1fr;}
+      .nav-btn-admin span{display:none;}
+      .dough-strip-inner{gap:10px;}
+      .dough-badge{min-width:100px;padding:8px 12px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ MAIN PAGE ══ -->
+<div id="mainPage">
+  <nav class="nav">
+    <button class="nav-logo" onclick="scrollTo(0,0)">
+      <div class="nav-logo-icon">🍕</div>
+      <div>
+        <div class="nav-logo-text">La Taverna</div>
+        <div class="nav-logo-sub">Mirano</div>
+      </div>
+    </button>
+    <div class="nav-links">
+      <button class="nav-btn nav-btn-ghost hide-mobile" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Menù</button>
+      <button class="nav-btn nav-btn-admin" onclick="showAdminLogin()">🔐 <span>Admin</span></button>
+      <button class="nav-btn nav-btn-primary cart-btn" id="cartBtn">
+        🛒 Ordina
+        <span class="cart-count" id="cartCount" style="display:none">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-ornament"></div>
+    <div class="hero-ornament-bottom"></div>
+    <div class="hero-bg-text">Taverna</div>
+    <div style="position:relative;z-index:1">
+      <h1 class="hero-title">La<br><em>Taverna</em></h1>
+      <div class="hero-divider"></div>
+      <p class="hero-sub">Via Castellantico 25 – Mirano (VE)</p>
+      <p class="hero-tagline">40 anni di amore per la cucina, nel cuore di Mirano</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">🍕 Ordina Ora</button>
+        <button class="btn btn-outline" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">📋 Sfoglia il Menù</button>
+      </div>
+      <div class="hero-info">
+        <div class="hero-info-item"><span>🕐</span><span>Aperto 19:00–23:30</span></div>
+        <div class="hero-info-item"><span>📞</span><span>+39 041 237 7095</span></div>
+        <div class="hero-info-item"><span>🛵</span><span>Consegna a domicilio</span></div>
+        <div class="hero-info-item"><span>🏪</span><span>Asporto</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPASTI -->
+  <div class="dough-strip">
+    <div class="dough-strip-inner">
+      <div class="dough-badge">
+        <div class="dough-badge-title">🌾 Classico</div>
+        <div class="dough-badge-desc">Farina di grano tenero e germe di grano</div>
+      </div>
+      <div class="dough-badge">
+        <div class="dough-badge-title">⏱ Doppia Lievitazione</div>
+        <div class="dough-badge-desc">Stessa composizione, lievitazione oltre 48h</div>
+      </div>
+      <div class="dough-badge">
+        <div class="dough-badge-title">🌿 Cereali & Semi</div>
+        <div class="dough-badge-desc">Con girasole, sesamo e semi di lino</div>
+      </div>
+      <div class="dough-badge">
+        <div class="dough-badge-title">🟢 Alga Spirulina</div>
+        <div class="dough-badge-desc">Cereali e semi + spirulina biologica italiana</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu">
+    <div class="section">
+      <div class="section-heading">
+        <p class="section-eyebrow">La nostra proposta</p>
+        <h2 class="section-title">Il Menù</h2>
+        <p class="section-sub">Ingredienti freschi e di qualità, ogni giorno</p>
+        <div class="section-rule"></div>
+      </div>
+      <div class="category-tabs" id="categoryTabs"></div>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">La Taverna</div>
+    <div class="footer-tagline">Ristorante Pizzeria · Mirano</div>
+    <div class="footer-rule"></div>
+    <p>📍 Via Castellantico 25 – 30035 Mirano (VE)</p>
+    <p>📞 <a href="tel:0412377095">+39 041 237 7095</a></p>
+    <p>✉️ Prenota il tuo tavolo chiamandoci</p>
+    <div class="footer-hours">
+      <div class="footer-hours-title">Orari di apertura</div>
+      <p>Lun–Gio: 19:00–23:30</p>
+      <p>Venerdì: 19:00–23:30</p>
+      <p>Sabato: 12:00–14:00 e 19:00–23:30</p>
+      <p>Domenica: 12:00–14:00 e 19:00–23:30</p>
+      <p style="margin-top:8px;color:rgba(255,255,255,.4);font-size:13px">Martedì: chiuso</p>
+    </div>
+    <div class="footer-copy">© La Taverna Mirano – DECA Srl · P.IVA 04525040277</div>
+  </footer>
+</div>
+
+<!-- ══ PRODUCT MODAL ══ -->
+<div class="modal-overlay" id="productModal" onclick="handleModalOverlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-name" id="modalName"></div>
+    <div class="modal-price" id="modalPrice"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <div class="modal-label">Quantità</div>
+    <div class="modal-stepper">
+      <button onclick="modalQtyChange(-1)">−</button>
+      <span id="modalQty">1</span>
+      <button onclick="modalQtyChange(1)">+</button>
+    </div>
+    <div class="modal-label">Note speciali</div>
+    <textarea class="modal-notes" id="modalNotes" placeholder="Es. senza cipolla, doppia mozzarella..."></textarea>
+    <button class="modal-add-btn" id="modalAddBtn" onclick="confirmModal()">🛒 Aggiungi al carrello</button>
+  </div>
+</div>
+
+<!-- ══ CART ══ -->
+<div class="cart-overlay-bg" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <span class="cart-title">🛒 Il tuo ordine</span>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+</div>
+
+<!-- ══ CHECKOUT ══ -->
+<div id="checkoutPage">
+  <nav class="nav">
+    <button class="nav-logo" onclick="goBackToMain()">
+      <div class="nav-logo-icon">🍕</div>
+      <div>
+        <div class="nav-logo-text">La Taverna</div>
+        <div class="nav-logo-sub">Mirano</div>
+      </div>
+    </button>
+  </nav>
+  <div class="checkout-wrap">
+    <button class="back-btn" onclick="goBackToMain()">← Torna al menù</button>
+    <div class="checkout-head"><h1>🛒 Checkout</h1><p>Quasi fatto! Inserisci i tuoi dati.</p></div>
+    <div class="checkout-section">
+      <div class="checkout-section-title">I tuoi dati</div>
+      <div class="form-group"><label>Nome e Cognome *</label><input type="text" id="checkName" placeholder="Mario Rossi"/></div>
+      <div class="form-group"><label>Telefono *</label><input type="tel" id="checkPhone" placeholder="333 1234567"/></div>
+      <div id="addressGroup" class="form-group" style="display:none"><label>Indirizzo di consegna *</label><input type="text" id="checkAddress" placeholder="Via Roma 1, Mirano"/></div>
+    </div>
+    <div class="checkout-section">
+      <div class="checkout-section-title">Modalità</div>
+      <div class="mode-grid">
+        <div class="mode-card active" id="modeRitiro" onclick="setMode('ritiro')"><div class="mode-card-icon">🏪</div><div class="mode-card-label">Ritiro al locale</div></div>
+        <div class="mode-card" id="modeConsegna" onclick="setMode('consegna')"><div class="mode-card-icon">🛵</div><div class="mode-card-label">Consegna a domicilio</div></div>
+      </div>
+    </div>
+    <div class="checkout-section">
+      <div class="checkout-section-title">Orario e Pagamento</div>
+      <div class="time-pay-grid">
+        <div class="form-group">
+          <label>Orario desiderato</label>
+          <select id="checkTime" onchange="checkSlotAvailability()"></select>
+          <div class="slot-unavailable" id="slotWarning">⚠️ Slot molto affollato, prova un altro orario.</div>
+        </div>
+        <div class="form-group">
+          <label>Pagamento</label>
+          <select id="checkPay">
+            <option value="contanti">💵 Contanti</option>
+            <option value="carta">💳 Carta / Bancomat</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="checkout-section">
+      <div class="checkout-section-title">Riepilogo ordine</div>
+      <div id="checkoutSummary"></div>
+      <div class="order-summary-total"><span>Totale</span><span id="checkoutTotal"></span></div>
+    </div>
+    <button class="confirm-btn" id="confirmBtn" onclick="confirmOrder()">✅ Conferma ordine</button>
+  </div>
+</div>
+
+<!-- ══ ADMIN LOGIN ══ -->
+<div class="admin-login" id="adminLogin" style="display:none">
+  <div class="admin-login-box">
+    <div class="admin-login-title">🔐 Admin Taverna</div>
+    <div class="admin-login-sub">Accesso riservato al proprietario</div>
+    <input type="password" id="adminPwdInput" placeholder="Password" onkeydown="if(event.key==='Enter')checkAdminPwd()"/>
+    <button class="admin-login-btn" onclick="checkAdminPwd()">Entra</button>
+    <div class="admin-login-err" id="adminLoginErr">Password errata</div>
+    <button style="margin-top:16px;background:none;border:none;color:rgba(255,255,255,.35);font-size:13px;cursor:pointer" onclick="hideAdminLogin()">← Torna al sito</button>
+  </div>
+</div>
+
+<!-- ══ ADMIN PAGE ══ -->
+<div id="adminPage">
+  <div class="admin-nav">
+    <span class="admin-nav-title">⚙️ La Taverna Admin</span>
+    <div style="display:flex;gap:10px">
+      <button class="admin-logout" onclick="goBackToMain()">← Sito</button>
+      <button class="admin-logout" onclick="adminLogout()">Esci</button>
+    </div>
+  </div>
+  <div class="admin-wrap">
+
+    <div class="admin-section">
+      <div class="admin-section-title">🍕 Capacità produttiva per slot (10 min)</div>
+      <div class="admin-section-sub">Per ogni slot da 10 minuti, imposta quante pizze e quante porzioni di fritti riesci a preparare. Il sistema bloccherà gli ordini quando uno dei due è esaurito.</div>
+      <div class="cap-grid" id="capGrid"></div>
+      <div style="margin-top:16px">
+        <button class="admin-save-btn" onclick="saveCapacity()">💾 Salva capacità</button>
+        <span class="admin-saved-msg" id="capSavedMsg">✓ Salvato!</span>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <div class="admin-section-title">📊 % ordini online per fascia oraria (30 min)</div>
+      <div class="admin-section-sub">100% = tutta la capacità va agli ordini online. 60% = 40% rimane per chi chiama. 0% = nessun ordine online.</div>
+      <div class="band-grid" id="bandGrid"></div>
+      <div style="margin-top:16px">
+        <button class="admin-save-btn" onclick="saveBands()">💾 Salva percentuali</button>
+        <span class="admin-saved-msg" id="bandSavedMsg">✓ Salvato!</span>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <div class="admin-section-title">📋 Ordini di oggi</div>
+      <div class="admin-section-sub" id="printerStatus">🖨️ Stampante: non connessa — <button onclick="connectPrinter()" style="background:none;border:none;color:var(--gold-light);cursor:pointer;font-weight:700;font-size:13px">Connetti Bluetooth</button></div>
+      <div class="autoprint-toggle">
+        <label>
+          <div class="toggle-sw">
+            <input type="checkbox" id="autoPrintToggle" onchange="toggleAutoPrint(this.checked)">
+            <span class="slider"></span>
+          </div>
+          🖨️ Stampa automatica nuovi ordini
+        </label>
+        <span class="autoprint-status" id="autoPrintStatus">disattivata</span>
+      </div>
+      <div class="slot-bar-wrap" id="slotBars"></div>
+      <div id="ordersGrid"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ FIREBASE ══ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, collection, addDoc, onSnapshot, query, where, Timestamp, orderBy }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// ⚠️ CONFIGURA: crea un nuovo progetto Firebase per La Taverna e inserisci le credenziali qui
+const app = initializeApp({
+  apiKey:"LA_TUA_API_KEY",
+  authDomain:"la-taverna-mirano.firebaseapp.com",
+  projectId:"la-taverna-mirano",
+  storageBucket:"la-taverna-mirano.firebasestorage.app",
+  messagingSenderId:"IL_TUO_SENDER_ID",
+  appId:"IL_TUO_APP_ID"
+});
+const db = getFirestore(app);
+window._db=db; window._fbDoc=doc; window._fbGetDoc=getDoc; window._fbSetDoc=setDoc;
+window._fbCollection=collection; window._fbAddDoc=addDoc; window._fbOnSnapshot=onSnapshot;
+window._fbQuery=query; window._fbWhere=where; window._fbTimestamp=Timestamp; window._fbOrderBy=orderBy;
+window._fbReady=true; window.dispatchEvent(new Event('fbReady'));
+</script>
+
+<script>
+// ══ MENU DATA ══
+const menuData={
+  "Antipasti":[
+    {name:"Bruschette",desc:"pane tostato, pomodoro fresco, aglio, olio e basilico",price:6,featured:true,pizze:0,fritti:0},
+    {name:"Crostini Misti",desc:"selezione di crostini con salmone, bufala e verdure",price:8,pizze:0,fritti:0},
+    {name:"Baccalà Mantecato",desc:"baccalà mantecato su crostini di polenta",price:9,pizze:0,fritti:0},
+    {name:"Impepata di Cozze",desc:"cozze fresche in guazzetto di vino bianco e pepe",price:12,pizze:0,fritti:0},
+    {name:"Frittura di Pesce",desc:"calamari, gamberi e alici pastellati, dorati in olio di girasole",price:14,pizze:0,fritti:1},
+    {name:"Calamari alla Griglia",desc:"calamari grigliati con rucola, pomodorini e limone",price:13,pizze:0,fritti:0},
+    {name:"Tagliere di Salumi e Formaggi",desc:"selezione di salumi artigianali e formaggi locali con miele e confettura",price:14,pizze:0,fritti:0},
+    {name:"Burrata con Prosciutto",desc:"burrata fresca, prosciutto crudo e pomodorini",price:12,pizze:0,fritti:0},
+  ],
+  "Primi":[
+    {name:"Spaghetti alle Vongole",desc:"spaghetti con vongole veraci, aglio, olio, prezzemolo e peperoncino",price:16,featured:true,pizze:0,fritti:0},
+    {name:"Risotto al Nero di Seppia",desc:"riso carnaroli, seppie e nero di seppia, finito al burro",price:15,pizze:0,fritti:0},
+    {name:"Scialatielli ai Frutti di Mare",desc:"pasta fresca con cozze, vongole, gamberi e pomodorini",price:17,pizze:0,fritti:0},
+    {name:"Tagliatelle al Ragù",desc:"sfoglia fresca all'uovo con ragù di carne alla bolognese",price:13,pizze:0,fritti:0},
+    {name:"Lasagne della Nonna",desc:"lasagne al forno con ragù, besciamella e parmigiano",price:13,pizze:0,fritti:0},
+    {name:"Gnocchi al Pomodoro e Basilico",desc:"gnocchi fatti in casa con pomodoro San Marzano e basilico fresco",price:12,pizze:0,fritti:0},
+    {name:"Coda di Rospo all'Acqua Pazza",desc:"trancio di coda di rospo in guazzetto mediterraneo",price:18,pizze:0,fritti:0},
+  ],
+  "Secondi":[
+    {name:"Tagliata di Manzo",desc:"tagliata di fassona piemontese con rucola, grana e pomodorini",price:20,featured:true,pizze:0,fritti:0},
+    {name:"Frittura Mista di Mare",desc:"frittura di calamari, gamberi, cicchetti e alici",price:18,pizze:0,fritti:1},
+    {name:"Branzino alla Griglia",desc:"branzino grigliato intero con olio al limone e capperi",price:20,pizze:0,fritti:0},
+    {name:"Tagliata di Tonno",desc:"tataki di tonno con sesamo, rucola e salsa di soia",price:18,pizze:0,fritti:0},
+    {name:"Cotoletta alla Milanese",desc:"cotoletta di vitello impanata e fritta nel burro",price:16,pizze:0,fritti:0},
+    {name:"Verdure Grigliate Miste",desc:"selezione di verdure di stagione grigliate con olio e erbette",price:10,pizze:0,fritti:0},
+  ],
+  "Pizze":[
+    {name:"Margherita",desc:"pomodoro San Marzano, fior di latte, basilico, olio evo",price:9,featured:true,pizze:1,fritti:0},
+    {name:"Margherita Antica",desc:"pomodoro pelato, mozzarella di bufala, basilico",price:11,pizze:1,fritti:0},
+    {name:"Marinara",desc:"pomodoro, aglio, origano, olio evo (no formaggio)",price:8,pizze:1,fritti:0},
+    {name:"Napoli",desc:"pomodoro, mozzarella, acciughe, origano, capperi",price:11,pizze:1,fritti:0},
+    {name:"Quattro Stagioni",desc:"pomodoro, mozzarella, prosciutto cotto, funghi, carciofi, olive",price:13,pizze:1,fritti:0},
+    {name:"Quattro Formaggi",desc:"mozzarella, gorgonzola, fontina, grana, noci",price:13,pizze:1,fritti:0},
+    {name:"Diavola",desc:"pomodoro, mozzarella, salame piccante",price:12,pizze:1,fritti:0},
+    {name:"Tirolese",desc:"mozzarella, speck, grana e radicchio",price:13,pizze:1,fritti:0},
+    {name:"Mediterranea",desc:"pomodoro, mozzarella, tonno, peperoni grigliati, olive e origano",price:13,pizze:1,fritti:0},
+    {name:"Arcobaleno",desc:"mozzarella, ricotta, speck, noci e miele",price:13,pizze:1,fritti:0},
+    {name:"Graduchessa",desc:"pomodoro, mozzarella, salsiccia, friarielli e provolone",price:13,pizze:1,fritti:0},
+    {name:"Pizza ai Frutti di Mare",desc:"pomodoro, mozzarella, vongole, cozze, gamberi e calamari",price:16,featured:true,pizze:1,fritti:0},
+    {name:"Romanaccia Gourmet",desc:"base bianca, stracciatella, bresaola, rucola e grana",price:15,pizze:1,fritti:0},
+    {name:"4 Stagioni con Patate Fritte",desc:"pomodoro, mozzarella, prosciutto cotto, funghi, carciofi e patate fritte",price:14,pizze:1,fritti:1},
+  ],
+  "Contorni":[
+    {name:"Patate Fritte",desc:"patate croccanti fritte in olio di girasole",price:5,pizze:0,fritti:1},
+    {name:"Insalata Mista",desc:"insalata di stagione con pomodori, carote e radicchio",price:5,pizze:0,fritti:0},
+    {name:"Patate al Forno",desc:"patate al forno con rosmarino e aglio",price:6,pizze:0,fritti:0},
+    {name:"Verdure Grigliate",desc:"verdure miste di stagione grigliate",price:7,pizze:0,fritti:0},
+  ],
+  "Dolci":[
+    {name:"Tiramisù al Cucchiaio",desc:"tiramisù artigianale con savoiardi, mascarpone e caffè",price:6,featured:true,pizze:0,fritti:0},
+    {name:"Tortino al Cioccolato",desc:"tortino fondente con cuore caldo al pistacchio e gelato",price:7,pizze:0,fritti:0},
+    {name:"Biscottone con Crema e Lamponi",desc:"biscotto di frolla con crema pasticciera e lamponi freschi",price:6,pizze:0,fritti:0},
+    {name:"Sorbetto Cedro e Menta",desc:"sorbetto artigianale al cedro e menta fresca",price:5,pizze:0,fritti:0},
+    {name:"Panna Cotta ai Frutti di Bosco",desc:"panna cotta con coulis di frutti di bosco freschi",price:6,pizze:0,fritti:0},
+  ],
+  "Bevande":[
+    {name:"Acqua Naturale 50cl",desc:"bottiglia",price:2,pizze:0,fritti:0},
+    {name:"Acqua Frizzante 50cl",desc:"bottiglia",price:2,pizze:0,fritti:0},
+    {name:"Coca-Cola 33cl",desc:"lattina",price:3,pizze:0,fritti:0},
+    {name:"Coca-Cola Zero 33cl",desc:"lattina",price:3,pizze:0,fritti:0},
+    {name:"Fanta 33cl",desc:"lattina",price:3,pizze:0,fritti:0},
+    {name:"Birra Media (spina)",desc:"birra alla spina 40cl, varietà del giorno",price:5,pizze:0,fritti:0},
+    {name:"Vino della Casa (calice)",desc:"bianco o rosso – chiedi disponibilità",price:4,pizze:0,fritti:0},
+    {name:"Limonata Artigianale",desc:"limoni freschi, zucchero, menta",price:4,pizze:0,fritti:0},
+    {name:"Caffè",desc:"espresso o americano",price:1.5,pizze:0,fritti:0},
+  ],
+};
+const emojis={"Antipasti":"🥗","Primi":"🍝","Secondi":"🥩","Pizze":"🍕","Contorni":"🥔","Dolci":"🍮","Bevande":"🥂"};
+const SUGGESTIONS=[{name:"Patate Fritte",price:5},{name:"Tiramisù al Cucchiaio",price:6},{name:"Acqua Frizzante 50cl",price:2}];
+const DELIVERY_FEE=2.5, FREE_DELIVERY=30;
+const ADMIN_PASSWORD="taverna2024admin"; // ← CAMBIA QUESTA!
+
+// ══ STATE ══
+let cart=[], activeCategory="tutto", deliveryMode="ritiro";
+let modalItem=null, modalQtyVal=1;
+let capacityData={}, bandData={}, todayOrders=[];
+let slotsAvailability={};
+let btPrinter=null, orderCounter=0;
+let autoPrintEnabled=false;
+let knownOrderIds=new Set();
+
+// ══ TIME ══
+// Orari: Pranzo (ven-sab-dom) 12:00–14:00, Cena (tutti) 19:00–23:30
+// Per semplicità includiamo entrambe le fasce; il cliente vedrà solo quelle valide per oggi
+const TIME_RANGES=[[12*60,14*60],[19*60,23*60+30]];
+function allSlots(){ const s=[]; TIME_RANGES.forEach(([a,b])=>{ for(let t=a;t<=b;t+=10){const h=String(Math.floor(t/60)).padStart(2,'0'),m=String(t%60).padStart(2,'0');s.push(`${h}:${m}`);}}); return s; }
+function allBands(){ const s=[]; TIME_RANGES.forEach(([a,b])=>{ for(let t=a;t<b;t+=30){const h=String(Math.floor(t/60)).padStart(2,'0'),m=String(t%60).padStart(2,'0');s.push(`${h}:${m}`);}}); return s; }
+function slotToBand(slot){ const[h,m]=slot.split(':').map(Number),mins=h*60+m,bm=Math.floor(mins/30)*30; return `${String(Math.floor(bm/60)).padStart(2,'0')}:${String(bm%60).padStart(2,'0')}`; }
+function todayStr(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function isLunchDay(){ const day=new Date().getDay(); return day===5||day===6||day===0; } // ven, sab, dom
+
+// ══ FIREBASE ══
+async function fbLoad(){ if(!window._fbReady) await new Promise(r=>window.addEventListener('fbReady',r,{once:true})); }
+async function loadSettings(){
+  await fbLoad();
+  try{
+    const cs=await window._fbGetDoc(window._fbDoc(window._db,'settings','capacity'));
+    capacityData=cs.exists()?cs.data():{};
+    allSlots().forEach(s=>{ if(!capacityData[s+'_k']) capacityData[s+'_k']=12; if(!capacityData[s+'_p']) capacityData[s+'_p']=15; });
+    const bs=await window._fbGetDoc(window._fbDoc(window._db,'settings','bands'));
+    bandData=bs.exists()?bs.data():{};
+    allBands().forEach(b=>{ if(bandData[b]===undefined) bandData[b]=100; });
+  }catch(e){ console.warn(e); }
+}
+function computeAvailability(){
+  slotsAvailability={};
+  allSlots().forEach(slot=>{
+    const band=slotToBand(slot);
+    const pct=(bandData[band]!==undefined?bandData[band]:100)/100;
+    const capK=capacityData[slot+'_k']||12;
+    const capP=capacityData[slot+'_p']||15;
+    const onlineK=Math.floor(capK*pct), onlineP=Math.floor(capP*pct);
+    let usedK=0,usedP=0;
+    todayOrders.forEach(o=>{ if(o.slot===slot){ usedK+=(o.pizzeUnits||0); usedP+=(o.frittiUnits||0); }});
+    slotsAvailability[slot]={onlineK,onlineP,usedK,usedP,availK:Math.max(0,onlineK-usedK),availP:Math.max(0,onlineP-usedP)};
+  });
+}
+function loadTodayOrders(){
+  fbLoad().then(()=>{
+    const today=todayStr();
+    const q=window._fbQuery(window._fbCollection(window._db,'orders'),window._fbWhere('date','==',today),window._fbOrderBy('createdAt','asc'));
+    window._fbOnSnapshot(q,snap=>{
+      const newOnes=[];
+      snap.docChanges().forEach(ch=>{ if(ch.type==='added'&&knownOrderIds.size>0&&!knownOrderIds.has(ch.doc.id)) newOnes.push(ch.doc.data()); });
+      todayOrders=snap.docs.map(d=>({id:d.id,...d.data()}));
+      snap.docs.forEach(d=>knownOrderIds.add(d.id));
+      computeAvailability();
+      if(document.getElementById('adminPage').style.display==='block') renderAdminOrders();
+      if(newOnes.length){ playOrderSound(); flashAdminPage(); if(autoPrintEnabled&&btPrinter) newOnes.forEach(o=>printOrder(o)); }
+    });
+  });
+}
+
+// ══ RENDER PRODUCTS ══
+function renderProducts(){
+  const tabs=document.getElementById('categoryTabs');
+  const grid=document.getElementById('productGrid');
+  tabs.innerHTML=''; grid.innerHTML='';
+  const cats=Object.keys(menuData);
+  // Tabs
+  const allBtn=document.createElement('button'); allBtn.className='tab-btn'+(activeCategory==='tutto'?' active':''); allBtn.textContent='📋 Tutto'; allBtn.onclick=()=>{activeCategory='tutto';renderProducts();}; tabs.appendChild(allBtn);
+  cats.forEach(cat=>{
+    const btn=document.createElement('button'); btn.className='tab-btn'+(activeCategory===cat?' active':'');
+    btn.textContent=(emojis[cat]||'🍽️')+' '+cat; btn.onclick=()=>{activeCategory=cat;renderProducts();}; tabs.appendChild(btn);
+  });
+  // Grid
+  if(activeCategory==='tutto'){
+    cats.forEach(cat=>{
+      const wrap=document.createElement('div'); wrap.className='cat-section-wrap';
+      const header=document.createElement('div'); header.className='cat-section-header'; header.textContent=(emojis[cat]||'🍽️')+' '+cat; wrap.appendChild(header);
+      const inner=document.createElement('div'); inner.className='product-grid-inner';
+      menuData[cat].forEach(item=>{inner.appendChild(buildCard(item,cat));});
+      wrap.appendChild(inner); grid.appendChild(wrap);
+    });
+  } else {
+    menuData[activeCategory].forEach(item=>grid.appendChild(buildCard(item,activeCategory)));
+  }
+}
+function buildCard(item,cat){
+  const card=document.createElement('div'); card.className='product-card'+(item.featured?' featured':'');
+  if(item.featured){const b=document.createElement('div');b.className='featured-badge';b.textContent='⭐ Consigliato';card.appendChild(b);}
+  const cartItem=cart.find(c=>c.name===item.name);
+  const hasQty=cartItem&&cartItem.qty>0;
+  card.innerHTML+=`<div class="product-emoji">${emojis[cat]||'🍽️'}</div><div class="product-name">${item.name}</div><div class="product-desc">${item.desc}</div><div class="product-footer"><span class="product-price">€${item.price.toFixed(2)}</span>${hasQty?`<div class="card-qty-stepper"><button onclick="event.stopPropagation();cardQty('${item.name}','${cat}',-1)">−</button><span>${cartItem.qty}</span><button onclick="event.stopPropagation();cardQty('${item.name}','${cat}',1)">+</button></div>`:`<button class="card-add-btn" onclick="event.stopPropagation();">+</button>`}</div>`;
+  card.onclick=()=>openModal(item,cat);
+  if(!hasQty) card.querySelector('.card-add-btn').onclick=(e)=>{e.stopPropagation();openModal(item,cat);};
+  return card;
+}
+function cardQty(name,cat,delta){
+  const i=cart.findIndex(c=>c.name===name);
+  if(i<0)return;
+  cart[i].qty+=delta;
+  if(cart[i].qty<=0) cart.splice(i,1);
+  updateBadge(); renderProducts(); renderCartBody();
+}
+
+// ══ MODAL ══
+function openModal(item,cat){
+  modalItem={...item,cat}; modalQtyVal=1;
+  const inCart=cart.find(c=>c.name===item.name);
+  if(inCart) modalQtyVal=inCart.qty;
+  document.getElementById('modalName').textContent=item.name;
+  document.getElementById('modalPrice').textContent='€'+item.price.toFixed(2);
+  document.getElementById('modalDesc').textContent=item.desc;
+  document.getElementById('modalQty').textContent=modalQtyVal;
+  document.getElementById('modalNotes').value=inCart?inCart.note:'';
+  document.getElementById('modalAddBtn').textContent=inCart?'🔄 Aggiorna':'🛒 Aggiungi al carrello';
+  document.getElementById('productModal').classList.add('open');
+}
+function closeModal(){ document.getElementById('productModal').classList.remove('open'); }
+function handleModalOverlayClick(e){ if(e.target===document.getElementById('productModal')) closeModal(); }
+function modalQtyChange(d){ modalQtyVal=Math.max(1,modalQtyVal+d); document.getElementById('modalQty').textContent=modalQtyVal; }
+function confirmModal(){
+  if(!modalItem) return;
+  const note=document.getElementById('modalNotes').value.trim();
+  const i=cart.findIndex(c=>c.name===modalItem.name);
+  if(i>=0){ cart[i].qty=modalQtyVal; cart[i].note=note; }
+  else cart.push({name:modalItem.name,price:modalItem.price,qty:modalQtyVal,note,cat:modalItem.cat});
+  closeModal(); updateBadge(); renderProducts(); renderCartBody();
+}
+
+// ══ CART ══
+function updateBadge(){
+  const total=cart.reduce((s,i)=>s+i.qty,0);
+  const el=document.getElementById('cartCount'); el.style.display=total>0?'flex':'none'; el.textContent=total;
+}
+function subtotal(){ return cart.reduce((s,i)=>s+i.price*i.qty,0); }
+function deliveryFee(){ return deliveryMode==='consegna'&&subtotal()<FREE_DELIVERY?DELIVERY_FEE:0; }
+function openCart(){ document.getElementById('cartDrawer').classList.add('open'); document.getElementById('cartOverlay').classList.add('open'); }
+function closeCart(){ document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); }
+document.getElementById('cartBtn').onclick=openCart;
+
+function renderCartBody(){
+  const body=document.getElementById('cartBody'); body.innerHTML='';
+  // Suggestions
+  const showSugg=SUGGESTIONS.filter(s=>!cart.find(c=>c.name===s.name));
+  if(showSugg.length&&cart.length>0){
+    const sg=document.createElement('div'); sg.className='cart-suggestions';
+    sg.innerHTML='<div class="cart-suggestions-title">✨ Aggiungi anche...</div><div class="suggestions-list">'+showSugg.map(s=>`<div class="suggestion-row"><span class="suggestion-name">${s.name}</span><span class="suggestion-price">€${s.price.toFixed(2)}</span><button class="suggestion-add" onclick="addSuggestion('${s.name}',${s.price})">+ Aggiungi</button></div>`).join('')+'</div>';
+    body.appendChild(sg);
+  }
+  if(!cart.length){ body.innerHTML+='<div class="cart-empty"><div class="cart-empty-icon">🍕</div><p style="font-size:16px;font-weight:700">Il carrello è vuoto</p><p style="color:#aaa;margin-top:6px;font-size:14px">Aggiungi qualcosa dal menù!</p></div>'; return; }
+  const items=document.createElement('div'); items.className='cart-items';
+  items.innerHTML=cart.map(i=>`<div class="cart-item"><div class="cart-item-info"><div class="cart-item-name">${i.name}</div>${i.note?`<div class="cart-item-note">📝 ${i.note}</div>`:''}<div class="cart-item-qty"><button class="qty-btn" onclick="changeQty('${i.name}',-1)">−</button><span style="font-weight:700">${i.qty}</span><button class="qty-btn" onclick="changeQty('${i.name}',1)">+</button></div></div><div class="cart-item-price">€${(i.price*i.qty).toFixed(2)}</div></div>`).join('');
+  body.appendChild(items);
+  // Delivery toggle
+  const dv=document.createElement('div'); dv.className='cart-delivery';
+  dv.innerHTML=`<div style="font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Modalità</div><div class="delivery-toggle"><button class="delivery-btn${deliveryMode==='ritiro'?' active':''}" onclick="setDelivery('ritiro')">🏪 Ritiro</button><button class="delivery-btn${deliveryMode==='consegna'?' active':''}" onclick="setDelivery('consegna')">🛵 Consegna</button></div>`;
+  body.appendChild(dv);
+  const notes=document.createElement('div'); notes.className='cart-notes';
+  notes.innerHTML='<div style="font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:12px">Note ordine</div><textarea placeholder="Allergie, richieste speciali..."></textarea>';
+  body.appendChild(notes);
+  // Footer
+  const sub=subtotal(), fee=deliveryFee();
+  const footer=document.createElement('div'); footer.className='cart-footer';
+  footer.innerHTML=`<div class="cart-row"><span>Subtotale</span><span>€${sub.toFixed(2)}</span></div>${fee?`<div class="cart-row"><span>Consegna</span><span>€${fee.toFixed(2)}</span></div>`:''}${deliveryMode==='consegna'&&sub<FREE_DELIVERY?`<div class="cart-free-msg">Aggiungi €${(FREE_DELIVERY-sub).toFixed(2)} per la consegna gratuita</div>`:''}<div class="cart-total"><span>Totale</span><span>€${(sub+fee).toFixed(2)}</span></div><button class="checkout-btn" onclick="closeCart();goToCheckout()">✅ Vai al checkout</button>`;
+  body.appendChild(footer);
+}
+function changeQty(name,delta){
+  const i=cart.findIndex(c=>c.name===name);
+  if(i<0)return; cart[i].qty+=delta;
+  if(cart[i].qty<=0) cart.splice(i,1);
+  updateBadge(); renderProducts(); renderCartBody();
+}
+function addSuggestion(name,price){
+  if(!cart.find(c=>c.name===name)) cart.push({name,price,qty:1,note:'',cat:'Bevande'});
+  updateBadge(); renderProducts(); renderCartBody();
+}
+function setDelivery(mode){ deliveryMode=mode; renderCartBody(); }
+
+// ══ CHECKOUT ══
+function buildTimeSlots(){
+  const sel=document.getElementById('checkTime'); sel.innerHTML='';
+  const now=new Date(), nowMins=now.getHours()*60+now.getMinutes()+15;
+  const needK=orderPizzeUnits(), needP=orderFrittiUnits();
+  let first=null;
+  TIME_RANGES.forEach(([s,e])=>{
+    // Filtra pranzo per giorni non abilitati
+    if(s===12*60&&!isLunchDay()) return;
+    for(let t=s;t<=e;t+=10){
+      if(t<nowMins) continue;
+      const h=String(Math.floor(t/60)).padStart(2,'0'),m=String(t%60).padStart(2,'0');
+      const slot=`${h}:${m}`;
+      const av=slotsAvailability[slot];
+      if(av&&((needK>0&&av.availK<needK)||(needP>0&&av.availP<needP))) continue;
+      const opt=document.createElement('option'); opt.value=opt.textContent=slot; sel.appendChild(opt); if(!first)first=slot;
+    }
+  });
+  if(!first){
+    TIME_RANGES.forEach(([s,e])=>{ for(let t=s;t<=e;t+=10){ const h=String(Math.floor(t/60)).padStart(2,'0'),m=String(t%60).padStart(2,'0'); const opt=document.createElement('option'); opt.value=opt.textContent=`${h}:${m}`; sel.appendChild(opt); if(!first)first=`${h}:${m}`; }});
+  }
+  if(first)sel.value=first;
+  checkSlotAvailability();
+}
+function checkSlotAvailability(){
+  const slot=document.getElementById('checkTime').value, av=slotsAvailability[slot], warn=document.getElementById('slotWarning'), btn=document.getElementById('confirmBtn');
+  const needK=orderPizzeUnits(), needP=orderFrittiUnits();
+  const kFull=av&&needK>0&&av.availK<needK;
+  const pFull=av&&needP>0&&av.availP<needP;
+  if(kFull&&pFull){warn.textContent='⚠️ Slot esaurito (pizze e fritti), scegli un altro orario.';warn.style.display='block';btn.disabled=true;}
+  else if(kFull){warn.textContent='⚠️ Pizze esaurite in questo slot, scegli un altro orario.';warn.style.display='block';btn.disabled=true;}
+  else if(pFull){warn.textContent='⚠️ Fritti esauriti in questo slot, scegli un altro orario.';warn.style.display='block';btn.disabled=true;}
+  else if(av&&(av.availK<=2||av.availP<=2)){warn.textContent='⚡ Pochi posti rimasti!';warn.style.display='block';btn.disabled=false;}
+  else{warn.style.display='none';btn.disabled=false;}
+}
+function orderPizzeUnits(){ return cart.reduce((s,i)=>{ const it=Object.values(menuData).flat().find(x=>x.name===i.name); return s+(it?it.pizze*i.qty:0); },0); }
+function orderFrittiUnits(){ return cart.reduce((s,i)=>{ const it=Object.values(menuData).flat().find(x=>x.name===i.name); return s+(it?it.fritti*i.qty:0); },0); }
+function goToCheckout(){ closeCart(); buildTimeSlots(); setMode(deliveryMode==='consegna'?'consegna':'ritiro'); renderCheckoutSummary(); document.getElementById('mainPage').style.display='none'; document.getElementById('checkoutPage').style.display='block'; scrollTo(0,0); }
+function goBackToMain(){ ['checkoutPage','adminPage','adminLogin'].forEach(id=>document.getElementById(id).style.display='none'); document.getElementById('mainPage').style.display='block'; scrollTo(0,0); }
+function setMode(mode){ deliveryMode=mode; document.getElementById('modeRitiro').classList.toggle('active',mode==='ritiro'); document.getElementById('modeConsegna').classList.toggle('active',mode==='consegna'); document.getElementById('addressGroup').style.display=mode==='consegna'?'block':'none'; renderCheckoutSummary(); }
+function renderCheckoutSummary(){ const sub=subtotal(),fee=deliveryMode==='consegna'&&sub<FREE_DELIVERY?DELIVERY_FEE:0; document.getElementById('checkoutSummary').innerHTML=cart.map(i=>`<div class="order-summary-item"><span>${i.qty}× ${i.name}${i.note?` <small>(${i.note})</small>`:''}</span><span>€${(i.price*i.qty).toFixed(2)}</span></div>`).join('')+(fee?`<div class="order-summary-item"><span>Consegna</span><span>€${fee.toFixed(2)}</span></div>`:''); document.getElementById('checkoutTotal').textContent='€'+(sub+fee).toFixed(2); }
+
+async function confirmOrder(){
+  const name=document.getElementById('checkName').value.trim(), phone=document.getElementById('checkPhone').value.trim();
+  if(!name||!phone){ alert('Inserisci nome e telefono.'); return; }
+  if(deliveryMode==='consegna'&&!document.getElementById('checkAddress').value.trim()){ alert("Inserisci l'indirizzo."); return; }
+  const slot=document.getElementById('checkTime').value, pay=document.getElementById('checkPay').value, address=document.getElementById('checkAddress').value.trim();
+  const pizzeUnits=orderPizzeUnits(), frittiUnits=orderFrittiUnits();
+  const sub=subtotal(), fee=deliveryFee(), tot=sub+fee;
+  const btn=document.getElementById('confirmBtn'); btn.disabled=true; btn.textContent='⏳ Invio...';
+  try{
+    await fbLoad(); computeAvailability();
+    const av=slotsAvailability[slot];
+    if(av&&(av.availK<pizzeUnits||av.availP<frittiUnits)){ alert('⚠️ Slot non più disponibile! Scegli un altro orario.'); btn.disabled=false; btn.textContent='✅ Conferma ordine'; buildTimeSlots(); return; }
+    const counterRef=window._fbDoc(window._db,'counters',todayStr());
+    const counterSnap=await window._fbGetDoc(counterRef);
+    const orderNum=(counterSnap.exists()?counterSnap.data().count:0)+1;
+    await window._fbSetDoc(counterRef,{count:orderNum});
+    await window._fbAddDoc(window._fbCollection(window._db,'orders'),{
+      orderNum, name, phone, slot, mode:deliveryMode, pay, address,
+      items:cart.map(i=>({name:i.name,qty:i.qty,price:i.price,note:i.note})),
+      pizzeUnits, frittiUnits, total:tot, date:todayStr(),
+      createdAt:window._fbTimestamp.now()
+    });
+    alert(`✅ Ordine #${orderNum} confermato!\n\n👤 ${name}\n📞 ${phone}\n⏰ Pronto alle ${slot}\n${pay==='contanti'?'💵 Contanti':'💳 Carta/Bancomat'}\n${deliveryMode==='ritiro'?'🏪 Ritiro al locale':'🛵 Consegna a domicilio'}\n💰 Totale: €${tot.toFixed(2)}\n\nGrazie e buon appetito! 🍕`);
+    cart=[]; updateBadge(); goBackToMain(); renderProducts(); renderCartBody();
+  }catch(e){ console.error(e); alert('Errore durante l\'invio. Riprova o chiama +39 041 237 7095'); btn.disabled=false; btn.textContent='✅ Conferma ordine'; }
+}
+
+// ══ ADMIN ══
+function showAdminLogin(){ document.getElementById('mainPage').style.display='none'; document.getElementById('adminLogin').style.display='flex'; document.getElementById('adminPwdInput').value=''; document.getElementById('adminLoginErr').style.display='none'; }
+function hideAdminLogin(){ document.getElementById('adminLogin').style.display='none'; document.getElementById('mainPage').style.display='block'; }
+function checkAdminPwd(){ if(document.getElementById('adminPwdInput').value===ADMIN_PASSWORD){ document.getElementById('adminLogin').style.display='none'; document.getElementById('adminPage').style.display='block'; renderAdmin(); }else{ document.getElementById('adminLoginErr').style.display='block'; } }
+function adminLogout(){ document.getElementById('adminPage').style.display='none'; document.getElementById('mainPage').style.display='block'; }
+function renderAdmin(){ renderAdminCapacity(); renderAdminBands(); renderAdminOrders(); }
+
+function renderAdminCapacity(){
+  const grid=document.getElementById('capGrid'); grid.innerHTML='';
+  allSlots().forEach(slot=>{
+    const vk=capacityData[slot+'_k']||12, vp=capacityData[slot+'_p']||15;
+    const div=document.createElement('div'); div.className='cap-card';
+    div.innerHTML=`<div class="cap-card-time">⏰ ${slot}</div><div class="cap-inputs"><div class="cap-field"><label>🍕 Pizze</label><input type="number" min="0" max="99" value="${vk}" id="ck_${slot.replace(':','_')}"/></div><div class="cap-field"><label>🍟 Fritti</label><input type="number" min="0" max="99" value="${vp}" id="cp_${slot.replace(':','_')}"/></div></div>`;
+    grid.appendChild(div);
+  });
+}
+async function saveCapacity(){
+  await fbLoad(); const data={};
+  allSlots().forEach(slot=>{ const ek=document.getElementById('ck_'+slot.replace(':','_')), ep=document.getElementById('cp_'+slot.replace(':','_')); if(ek)data[slot+'_k']=parseInt(ek.value)||0; if(ep)data[slot+'_p']=parseInt(ep.value)||0; });
+  await window._fbSetDoc(window._fbDoc(window._db,'settings','capacity'),data);
+  capacityData=data; computeAvailability();
+  const m=document.getElementById('capSavedMsg'); m.style.opacity=1; setTimeout(()=>m.style.opacity=0,2500);
+}
+function renderAdminBands(){
+  const grid=document.getElementById('bandGrid'); grid.innerHTML='';
+  allBands().forEach(band=>{ const val=bandData[band]!==undefined?bandData[band]:100; const div=document.createElement('div'); div.className='band-card'; div.innerHTML=`<div class="band-time">⏰ ${band} – ${endOfBand(band)}</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-bottom:5px">% online</div><input class="band-input" type="number" min="0" max="100" value="${val}" id="band_${band.replace(':','_')}"/><div style="font-size:11px;color:rgba(255,255,255,.25);margin-top:4px">0 = chiuso · 100 = tutto online</div>`; grid.appendChild(div); });
+}
+function endOfBand(b){ const[h,m]=b.split(':').map(Number),e=h*60+m+30; return `${String(Math.floor(e/60)).padStart(2,'0')}:${String(e%60).padStart(2,'0')}`; }
+async function saveBands(){
+  await fbLoad(); const data={};
+  allBands().forEach(band=>{ const el=document.getElementById('band_'+band.replace(':','_')); if(el)data[band]=parseInt(el.value)||0; });
+  await window._fbSetDoc(window._fbDoc(window._db,'settings','bands'),data);
+  bandData=data; computeAvailability();
+  const m=document.getElementById('bandSavedMsg'); m.style.opacity=1; setTimeout(()=>m.style.opacity=0,2500);
+}
+
+function renderAdminOrders(){
+  const barsEl=document.getElementById('slotBars'); barsEl.innerHTML='';
+  const relevant=allSlots().filter(s=>{ const a=slotsAvailability[s]; return a&&(a.usedK>0||a.usedP>0||a.onlineK>0); });
+  relevant.forEach(slot=>{
+    const a=slotsAvailability[slot];
+    const pK=Math.min(100,Math.round((a.usedK/Math.max(1,a.onlineK))*100));
+    const pP=Math.min(100,Math.round((a.usedP/Math.max(1,a.onlineP))*100));
+    const cK=pK>=100?'#ef5350':pK>=70?'#ff9800':'#4caf50';
+    const cP=pP>=100?'#ef5350':pP>=70?'#ff9800':'#4caf50';
+    barsEl.innerHTML+=`<div class="slot-bar-row"><span class="slot-bar-label">${slot}</span><div style="flex:1"><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px"><span style="font-size:10px;color:rgba(255,255,255,.4);min-width:14px">🍕</span><div class="slot-bar-bg"><div class="slot-bar-fill" style="width:${pK}%;background:${cK}"></div></div><span class="slot-bar-count">${a.usedK}/${a.onlineK}</span></div><div style="display:flex;align-items:center;gap:6px"><span style="font-size:10px;color:rgba(255,255,255,.4);min-width:14px">🍟</span><div class="slot-bar-bg"><div class="slot-bar-fill" style="width:${pP}%;background:${cP}"></div></div><span class="slot-bar-count">${a.usedP}/${a.onlineP}</span></div></div></div>`;
+  });
+  const ordEl=document.getElementById('ordersGrid');
+  if(!todayOrders.length){ ordEl.innerHTML='<div class="orders-empty">Nessun ordine ricevuto oggi</div>'; return; }
+  const sorted=[...todayOrders].sort((a,b)=>a.slot.localeCompare(b.slot));
+  ordEl.innerHTML=sorted.map((o,i)=>`
+    <div class="order-card">
+      <div>
+        <div class="order-slot-badge">#${o.orderNum||i+1}</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:6px;text-align:center">⏰ ${o.slot}</div>
+      </div>
+      <div class="order-info">
+        <div class="order-name">👤 ${o.name}</div>
+        <div class="order-detail">📞 ${o.phone} · 💰 €${o.total?.toFixed(2)||'—'} · ${o.pay==='contanti'?'💵 Contanti':'💳 Carta'}</div>
+        ${o.address?`<div class="order-detail">📍 ${o.address}</div>`:''}
+        <div class="order-items-txt">${(o.items||[]).map(i=>`${i.qty}× ${i.name}${i.note?' ('+i.note+')':''}`).join(' · ')}</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">
+          <span class="order-mode-badge ${o.mode==='ritiro'?'order-mode-ritiro':'order-mode-consegna'}">${o.mode==='ritiro'?'🏪 Ritiro':'🛵 Consegna'}</span>
+          <button class="print-btn" onclick="printOrder(${JSON.stringify(o).replace(/"/g,'&quot;')})">🖨️ Stampa</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ══ AUTO PRINT ══
+function toggleAutoPrint(enabled){
+  autoPrintEnabled=enabled;
+  const status=document.getElementById('autoPrintStatus');
+  if(enabled){
+    if(!btPrinter){ alert('⚠️ Prima connetti la stampante Bluetooth!\nPremi "Connetti Bluetooth" qui sopra.'); document.getElementById('autoPrintToggle').checked=false; autoPrintEnabled=false; status.textContent='disattivata'; return; }
+    status.textContent='✅ attiva — stamperà ogni nuovo ordine'; status.style.color='#4caf50';
+  } else { status.textContent='disattivata'; status.style.color=''; }
+}
+
+// ══ SUONO ══
+function playOrderSound(){
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    [523,659,784].forEach((freq,i)=>{
+      const osc=ctx.createOscillator(), gain=ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.frequency.value=freq; osc.type='sine';
+      gain.gain.setValueAtTime(0,ctx.currentTime+i*0.15);
+      gain.gain.linearRampToValueAtTime(0.4,ctx.currentTime+i*0.15+0.05);
+      gain.gain.linearRampToValueAtTime(0,ctx.currentTime+i*0.15+0.25);
+      osc.start(ctx.currentTime+i*0.15); osc.stop(ctx.currentTime+i*0.15+0.3);
+    });
+  }catch(e){}
+}
+function flashAdminPage(){ const p=document.getElementById('adminPage'); p.classList.add('new-order-flash'); setTimeout(()=>p.classList.remove('new-order-flash'),2000); }
+
+// ══ BLUETOOTH ══
+async function connectPrinter(){
+  if(!navigator.bluetooth){ alert('Bluetooth non supportato su questo browser.\nUsa Chrome su Android o PC.'); return; }
+  try{
+    const device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['000018f0-0000-1000-8000-00805f9b34fb','e7810a71-73ae-499d-8c15-faa9aef0c3f2']});
+    const server=await device.gatt.connect();
+    let char=null;
+    const serviceUUIDs=['000018f0-0000-1000-8000-00805f9b34fb','e7810a71-73ae-499d-8c15-faa9aef0c3f2'];
+    for(const uid of serviceUUIDs){ try{ const svc=await server.getPrimaryService(uid); const chars=await svc.getCharacteristics(); char=chars[0]; break; }catch(e){} }
+    if(char){ btPrinter=char; document.getElementById('printerStatus').innerHTML=`🖨️ Stampante: <span style="color:#4caf50;font-weight:700">✓ Connessa — ${device.name||'Stampante'}</span> — <button onclick="connectPrinter()" style="background:none;border:none;color:var(--gold-light);cursor:pointer;font-weight:700;font-size:13px">Riconnetti</button>`; alert('✅ Stampante connessa!'); }
+    else{ alert('Stampante connessa ma caratteristica non trovata.\nProva con RawBT su Android.'); }
+  }catch(e){ if(e.name!=='NotFoundError') alert('Errore connessione: '+e.message); }
+}
+async function printOrder(order){
+  const text=buildPrintText(order);
+  if(btPrinter){
+    try{
+      const encoder=new TextEncoder(), ESC=0x1B, init=new Uint8Array([ESC,0x40]);
+      await btPrinter.writeValue(init);
+      const bytes=encoder.encode(text);
+      for(let i=0;i<bytes.length;i+=100){ await btPrinter.writeValue(bytes.slice(i,i+100)); }
+      await btPrinter.writeValue(new Uint8Array([ESC,0x64,0x04]));
+    }catch(e){ alert('Errore stampa: '+e.message); fallbackPrint(text); }
+  } else { fallbackPrint(text); }
+}
+function buildPrintText(o){
+  const line='--------------------------------\n'; let t='';
+  t+='\n'; t+='       LA TAVERNA MIRANO\n'; t+='     Via Castellantico 25\n'; t+='     +39 041 237 7095\n'; t+=line;
+  t+=`ORDINE #${o.orderNum||'—'}     ${o.slot}\n`; t+=line;
+  t+=`Cliente: ${o.name}\n`; t+=`Tel:     ${o.phone}\n`;
+  t+=`Modo:    ${o.mode==='ritiro'?'RITIRO AL LOCALE':'CONSEGNA'}\n`;
+  if(o.address) t+=`Indirizzo: ${o.address}\n`;
+  t+=`Pagamento: ${o.pay==='contanti'?'CONTANTI':'CARTA/BANCOMAT'}\n`; t+=line;
+  t+='ARTICOLI:\n';
+  (o.items||[]).forEach(i=>{ t+=`${i.qty}x ${i.name}\n`; if(i.note) t+=`   Nota: ${i.note}\n`; });
+  t+=line; t+=`TOTALE: EUR ${o.total?.toFixed(2)||'0.00'}\n`; t+=line;
+  t+='\n'; t+='   Grazie e buon appetito!\n'; t+='\n';
+  return t;
+}
+function fallbackPrint(text){
+  const w=window.open('','_blank','width=400,height=600');
+  w.document.write(`<html><head><style>body{font-family:monospace;font-size:13px;white-space:pre;padding:20px}@media print{button{display:none}}</style></head><body><button onclick="window.print()">🖨️ Stampa</button>\n${text}</body></html>`);
+  w.document.close(); setTimeout(()=>w.print(),500);
+}
+
+// ══ INIT ══
+(async()=>{
+  await loadSettings();
+  loadTodayOrders();
+  computeAvailability();
+  renderProducts();
+  renderCartBody();
+})();
+</script>
+</body>
+</html>
